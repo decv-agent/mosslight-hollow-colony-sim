@@ -40,10 +40,10 @@ export function setShotWork(state, name) {
     work(mira, { kind: 'craft', recipeKey: 'research', label: 'Researching' }, 'Researching', { recipeKey: 'research', remaining: 2.1 }, 0);
     work(fen, { kind: 'idle', label: 'Hauling berries' }, 'Hauling berries', null, 0.4, { resource: 'berries', amount: 2 });
   }
-  if (odo) spawnFloater(state, odo.px, odo.py - 20, '+3 wood', '#ffe9b0');
-  if (sella) spawnFloater(state, sella.px, sella.py - 20, name === 'winter' ? '+2 meals' : '+2 wheat', '#ffe9b0');
-  if (name !== 'build' && bram) spawnFloater(state, bram.px, bram.py - 20, '+2 meals', '#ffd98a');
-  if (name !== 'build' && mira) spawnFloater(state, mira.px, mira.py - 20, 'Research +4', '#d8c8ff');
+  if (odo) spawnFloater(state, odo.px + 20, odo.py - 62, '+3 wood', '#ffe9b0');
+  if (sella) spawnFloater(state, sella.px + 22, sella.py - 46, name === 'winter' ? '+2 meals' : '+2 wheat', '#ffe9b0');
+  if (name !== 'build' && bram) spawnFloater(state, bram.px + 22, bram.py - 46, '+2 meals', '#ffd98a');
+  if (name !== 'build' && mira) spawnFloater(state, mira.px + 24, mira.py - 62, 'Research +4', '#d8c8ff');
 }
 export function matureSettlement(state) {
   addBuilding(state, 'cabin', 11, 11, true);
@@ -131,10 +131,10 @@ export function stageBeacon(state, ui) {
 export function arrangeColonistsForShot(state, name) {
   // Wren at the workshop, Bram at the kitchen, Sella in the wheat, Odo hauling on the path, Mira at the study, Fen at storage.
   const spots = name === 'build'
-    ? [[17, 10], [4, 10], [8, 12], [12, 9], [9, 12], [17, 8]]
+    ? [[17, 11], [4, 10], [7, 14], [12, 9], [10, 14], [17, 9]]
     : name === 'winter'
-      ? [[20, 8], [19, 12], [14, 15], [12, 9], [10, 8], [25, 7]]
-      : [[20, 8], [19, 12], [8, 12], [12, 9], [10, 8], [17, 8]];
+      ? [[18, 9], [16, 13], [11, 15], [12, 9], [8, 9], [25, 8]]
+      : [[18, 9], [16, 13], [7, 14], [12, 9], [8, 9], [21, 9]];
   state.colonists.forEach((c, i) => {
     if (!c.alive) return;
     const [tx, ty] = spots[i % spots.length];
