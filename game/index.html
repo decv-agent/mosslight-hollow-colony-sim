@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosslight Hollow — Colony Sim</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14201c; color: #f3ead2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: grid; grid-template-rows: 56px 1fr 104px; }
+  header { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #1d2f28; border-bottom: 3px solid #c98f3d; }
+  #logo { font-weight: 800; font-size: 20px; letter-spacing: .02em; color: #ffd98a; white-space: nowrap; }
+  #logo small { display: block; font-size: 10px; font-weight: 600; color: #a8c3ae; letter-spacing: .14em; }
+  #resources { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  .res { background: #2a4238; border: 1px solid #4a6b58; border-radius: 8px; padding: 4px 9px; font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .res b { color: #ffd98a; }
+  .res.low { border-color: #e0654f; color: #ffb4a2; }
+  #clockBox { text-align: center; min-width: 168px; background: #243a31; border: 1px solid #4a6b58; border-radius: 8px; padding: 3px 8px; }
+  #dayLabel { font-weight: 800; font-size: 18px; color: #ffe9b0; }
+  #seasonLabel { font-size: 13px; color: #b9d2bd; font-weight: 700; }
+  #speedControls { display: flex; gap: 4px; }
+  button { background: #355446; color: #f3ead2; border: 1px solid #6b8f77; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  button:hover { background: #456b58; }
+  button.active { background: #c98f3d; color: #1d2f28; border-color: #ffd98a; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  main { display: flex; min-height: 0; }
+  #mapWrap { position: relative; flex: 1; min-width: 0; background: #0f1a16; display: flex; align-items: center; justify-content: center; }
+  #game { width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; cursor: pointer; background: #0f1a16; }
+  #hintBar { position: absolute; left: 10px; top: 8px; max-width: 520px; background: rgba(20,32,28,.92); border: 1px solid #c98f3d; border-radius: 10px; padding: 7px 10px; font-size: 13px; font-weight: 700; color: #ffe9b0; }
+  #buildPopup { position: absolute; right: 12px; top: 52px; width: 248px; background: #fff3cf; color: #24352c; border: 3px solid #c98f3d; border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+  #buildPopup h3 { margin: 0 0 4px; font-size: 17px; }
+  #buildPopup p { margin: 3px 0; font-size: 13px; line-height: 1.35; }
+  #buildPopup .cost { font-weight: 800; color: #8a5a12; }
+  aside { width: 300px; background: #1d2f28; border-left: 3px solid #355446; padding: 8px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+  .panel { background: #243a31; border: 1px solid #4a6b58; border-radius: 10px; padding: 7px 9px; }
+  .panel h2 { margin: 0 0 5px; font-size: 14px; letter-spacing: .12em; color: #ffd98a; }
+  #objectives { font-size: 14px; line-height: 1.45; }
+  #objectives .done { color: #9fd49a; text-decoration: line-through; }
+  #roster { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .colonistCard { background: #2a4238; border: 1px solid #4a6b58; border-radius: 8px; padding: 5px 6px; cursor: pointer; font-size: 13px; }
+  .colonistCard.selected { border-color: #ffd98a; background: #3a5a48; }
+  .colonistCard .nm { font-weight: 800; font-size: 15px; color: #ffe9b0; }
+  .bar { height: 6px; background: #16241e; border-radius: 4px; overflow: hidden; margin: 2px 0; }
+  .bar i { display: block; height: 100%; }
+  #inspector { font-size: 12.5px; line-height: 1.45; min-height: 92px; }
+  #inspector .jobBtns { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+  #inspector .jobBtns button { padding: 3px 6px; font-size: 11px; }
+  #eventLog { font-size: 11.5px; line-height: 1.4; color: #cfe3cf; max-height: 86px; overflow: hidden; }
+  footer { background: #1d2f28; border-top: 3px solid #c98f3d; padding: 6px 10px; }
+  footer .row { display: flex; align-items: center; gap: 8px; }
+  #buildTitle { font-weight: 800; color: #ffd98a; font-size: 13px; letter-spacing: .08em; white-space: nowrap; }
+  #buildBar { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  .buildBtn { text-align: left; padding: 5px 8px; line-height: 1.15; }
+  .buildBtn small { display: block; font-size: 10.5px; color: #ffe9b0; font-weight: 700; }
+  .buildBtn.locked { opacity: .55; }
+  #goalBar { margin-top: 5px; font-size: 12px; color: #b9d2bd; display: flex; gap: 12px; align-items: center; }
+  #goalProgress { flex: 1; height: 8px; background: #16241e; border-radius: 5px; overflow: hidden; }
+  #goalProgress i { display: block; height: 100%; background: #e8a33d; }
+  .overlay { position: fixed; inset: 0; background: rgba(10,18,15,.72); display: flex; align-items: center; justify-content: center; z-index: 20; }
+  .overlay .card { width: 560px; max-width: 92vw; background: #fff3cf; color: #24352c; border: 4px solid #c98f3d; border-radius: 16px; padding: 22px 26px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .overlay h1 { margin: 0 0 8px; font-size: 30px; }
+  .overlay p, .overlay li { font-size: 15px; line-height: 1.5; }
+  .hidden { display: none !important; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div id="logo">MOSSLIGHT HOLLOW<small>COLONY SIM</small></div>
+  <div id="resources" aria-label="Resources"></div>
+  <div id="clockBox"><div id="dayLabel">Day 1 · 07:00</div><div id="seasonLabel">Spring · Mild</div></div>
+  <div id="speedControls">
+    <button id="btnPause" title="Pause (Space)">❚❚</button>
+    <button id="btnPlay" title="Normal speed (1)">▶</button>
+    <button id="btnFast" title="Fast (2)">▶▶</button>
+    <button id="btnVeryFast" title="Very fast (3)">▶▶▶</button>
+    <button id="btnHelp" title="Help (H)">?</button>
+    <button id="btnSound" title="Sound on/off">♪</button>
+  </div>
+</header>
+<main>
+  <div id="mapWrap">
+    <canvas id="game" width="960" height="540" aria-label="Mosslight Hollow settlement map"></canvas>
+    <div id="hintBar">Click a colonist or tile. Pick a building below, then click the map to place it.</div>
+    <div id="buildPopup" class="hidden"></div>
+  </div>
+  <aside>
+    <section class="panel"><h2>OBJECTIVES</h2><div id="objectives"></div></section>
+    <section class="panel"><h2>COLONISTS</h2><div id="roster"></div></section>
+    <section class="panel"><h2>INSPECTOR</h2><div id="inspector">Select a colonist, building or tile.</div></section>
+    <section class="panel"><h2>HOLLOW LOG</h2><div id="eventLog"></div></section>
+  </aside>
+</main>
+<footer>
+  <div class="row"><div id="buildTitle">BUILD MENU</div><div id="buildBar"></div></div>
+  <div id="goalBar"><span id="goalText">Goal: build the Beacon and survive to Day 20</span><div id="goalProgress"><i style="width:5%"></i></div><span id="popText">Pop 6 · Beds 4</span></div>
+</footer>
+<div id="helpOverlay" class="overlay hidden"><div class="card">
+  <h1>How to play Mosslight Hollow</h1>
+  <p>Guide six named settlers. They work on their own — you decide what to build, who focuses on which job, and how to survive winter.</p>
+  <ul>
+    <li><b>Build:</b> click a building in the Build Menu, then click a green tile. Esc cancels.</li>
+    <li><b>Chains:</b> Trees → Wood → Planks. Wheat + Berries → Meals. Stone → Bricks. Herbs → Medicine. Research unlocks Kiln, Greenhouse, Watchtower and the Beacon.</li>
+    <li><b>Needs:</b> hunger, rest, mood and health pull against each other. No beds, no meals or a cold hearth in winter will break the hollow.</li>
+    <li><b>Time:</b> Space pauses, 1/2/3 set speed. Click a colonist to set their job focus.</li>
+    <li><b>Win:</b> raise the Beacon and greet the next dawn. <b>Lose:</b> every colonist dies or leaves.</li>
+  </ul>
+  <button id="btnCloseHelp">Start guiding</button>
+</div></div>
+<div id="eventOverlay" class="overlay hidden"><div class="card"><h1 id="eventTitle">Event</h1><p id="eventText"></p><div id="eventChoices" style="display:flex;gap:8px"></div></div></div>
+<div id="endOverlay" class="overlay hidden"><div class="card"><h1 id="endTitle">The Hollow Endures</h1><p id="endText"></p><button id="btnRestart">Play again</button> <button id="btnContinue">Keep playing</button></div></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
