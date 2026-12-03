@@ -10,6 +10,7 @@ export function createWorld(random) {
     log: [], nextBuildingId: 1, nextColonistId: 1, survivedWinter: false, beaconLitDay: 0,
     gameOver: false, won: false, continued: false, hearthFuelTimer: 0, rainToday: false, stormToday: false,
     stats: { mealsCooked: 0, buildingsBuilt: 0, harvests: 0, researchDone: 0 },
+    decrees: { festival: false, rations: false, nightshift: false }, eraIndex: 0,
     selected: null, placement: null, hoverTile: null, pendingEvent: null, lastDawnDay: 1,
   };
   generateTerrain(state);
@@ -46,7 +47,22 @@ export function addBuilding(state, type, x, y, built) {
   const b = { id: state.nextBuildingId++, type, x, y, w: def.w, h: def.h, built: !!built, progress: built ? 1 : 0, damaged: false, cropTimer: 0 };
   state.buildings.push(b);
   for (let dy = 0; dy < def.h; dy++) for (let dx = 0; dx < def.w; dx++) state.tiles[tileIndex(x + dx, y + dy)].buildingId = b.id;
+  layPathToHearth(state, b);
   return b;
+}
+export function layPathToHearth(state, b) {
+  // Dirt paths grow from each new building toward the hearth crossroads; settlers walk faster on paths.
+  const doorX = b.x + Math.floor(b.w / 2), doorY = Math.min(ROWS - 1, b.y + b.h);
+  const targetX = 15, targetY = 9;
+  const mark = (x, y) => {
+    if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return;
+    const t = state.tiles[tileIndex(x, y)];
+    if (!t.buildingId && t.kind !== 'water') t.path = true;
+  };
+  let x = doorX, y = doorY;
+  while (y !== targetY) { mark(x, y); y += Math.sign(targetY - y); }
+  while (x !== targetX) { mark(x, y); x += Math.sign(targetX - x); }
+  mark(x, y);
 }
 export function seedSettlement(state) {
   addBuilding(state, 'hearth', 14, 7, true);

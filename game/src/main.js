@@ -3,7 +3,7 @@ import { createAudio } from './audio.js';
 import { createColonists, updateColonists } from './colonists.js';
 import { applyEventChoice, rollDawnEvent } from './events.js';
 import { createInput } from './input.js';
-import { hearthWarmth, updateCrops } from './production.js';
+import { applyDecreeUpkeep, hearthWarmth, updateCrops } from './production.js';
 import { createRandom } from './random.js';
 import { createRenderer } from './render.js';
 import { stageShot } from './shots.js';
@@ -40,6 +40,7 @@ const callbacks = {
   onSelectBuilding(id) { ui.selectedBuildingId = id; ui.selectedColonistId = 0; ui.selectedTile = null; audio.click(); },
   onSelectTile(tile, label) { ui.selectedTile = tile; ui.selectedTileLabel = label; ui.selectedColonistId = 0; ui.selectedBuildingId = 0; },
   onSetFocus(id, job) { const c = state.colonists.find((x) => x.id === id); if (c) { c.focus = job; c.task = null; addLog(state, `${c.name} now focuses on ${job}.`); audio.click(); } },
+  onToggleDecree(key) { state.decrees[key] = !state.decrees[key]; addLog(state, `Decree ${key} ${state.decrees[key] ? 'enacted' : 'lifted'}.`); audio.click(); announce(`Decree ${key} ${state.decrees[key] ? 'on' : 'off'}.`); },
   onCancelBlueprint(id) { cancelBlueprint(state, id); ui.selectedBuildingId = 0; audio.click(); },
   onTogglePause() { state.paused = !state.paused; announce(state.paused ? 'Paused.' : 'Playing.'); },
   onSetSpeed(speed) { state.speed = speed; state.paused = false; },
@@ -60,6 +61,7 @@ function simulationStep(dt) {
   advanceClock(state, dt);
   if (state.day !== state.lastDawnDay) {
     state.lastDawnDay = state.day;
+    applyDecreeUpkeep(state);
     const event = rollDawnEvent(state);
     if (event && !shot) { state.paused = true; audio.event(); showEventModal(event, (index) => { applyEventChoice(state, event, index); state.paused = false; }); }
     else if (event) applyEventChoice(state, event, 0);

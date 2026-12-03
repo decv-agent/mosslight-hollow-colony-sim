@@ -31,27 +31,39 @@
   #buildPopup h3 { margin: 0 0 4px; font-size: 17px; }
   #buildPopup p { margin: 3px 0; font-size: 13px; line-height: 1.35; }
   #buildPopup .cost { font-weight: 800; color: #8a5a12; }
-  aside { width: 300px; background: #1d2f28; border-left: 3px solid #355446; padding: 8px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
-  .panel { background: #243a31; border: 1px solid #4a6b58; border-radius: 10px; padding: 7px 9px; }
-  .panel h2 { margin: 0 0 5px; font-size: 14px; letter-spacing: .12em; color: #ffd98a; }
-  #objectives { font-size: 14px; line-height: 1.45; }
+  #buildPopup .chain { font-weight: 800; color: #2f6b3a; background: #e6f2d8; border-radius: 6px; padding: 3px 6px; }
+  aside { width: 300px; background: #1d2f28; border-left: 3px solid #355446; padding: 7px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+  .panel { background: #243a31; border: 1px solid #4a6b58; border-radius: 10px; padding: 6px 8px; }
+  .panel h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .12em; color: #ffd98a; }
+  #objectives { font-size: 12.5px; line-height: 1.35; }
   #objectives .done { color: #9fd49a; text-decoration: line-through; }
-  #roster { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .colonistCard { background: #2a4238; border: 1px solid #4a6b58; border-radius: 8px; padding: 5px 6px; cursor: pointer; font-size: 13px; }
+  .eraLine { margin-top: 4px; color: #ffe9b0; }
+  .eraBar { height: 6px; background: #16241e; border-radius: 4px; overflow: hidden; margin-top: 2px; }
+  .eraBar i { display: block; height: 100%; background: #c98f3d; }
+  #decrees { display: flex; flex-direction: column; gap: 4px; }
+  .decree { display: flex; align-items: center; gap: 6px; text-align: left; padding: 4px 7px; font-size: 12px; line-height: 1.2; }
+  .decree span { font-weight: 800; white-space: nowrap; }
+  .decree small { flex: 1; color: #b9d2bd; font-size: 10.5px; font-weight: 700; }
+  .decree b { color: #ffb4a2; }
+  .decree.on { background: #6b4d1f; border-color: #ffd98a; }
+  .decree.on b { color: #9fd49a; }
+  #roster { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .colonistCard { background: #2a4238; border: 1px solid #4a6b58; border-radius: 8px; padding: 4px 5px; cursor: pointer; font-size: 12px; line-height: 1.25; }
   .colonistCard.selected { border-color: #ffd98a; background: #3a5a48; }
-  .colonistCard .nm { font-weight: 800; font-size: 15px; color: #ffe9b0; }
-  .bar { height: 6px; background: #16241e; border-radius: 4px; overflow: hidden; margin: 2px 0; }
+  .colonistCard .nm { font-weight: 800; font-size: 14px; color: #ffe9b0; }
+  .colonistCard .trait { font-size: 10.5px; color: #b9d2bd; font-weight: 700; }
+  .bar { height: 5px; background: #16241e; border-radius: 4px; overflow: hidden; margin: 1.5px 0; }
   .bar i { display: block; height: 100%; }
-  #inspector { font-size: 12.5px; line-height: 1.45; min-height: 92px; }
-  #inspector .jobBtns { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+  #inspector { font-size: 12px; line-height: 1.4; min-height: 80px; }
+  #inspector .jobBtns { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
   #inspector .jobBtns button { padding: 3px 6px; font-size: 11px; }
-  #eventLog { font-size: 11.5px; line-height: 1.35; color: #cfe3cf; max-height: 122px; overflow: hidden; }
+  #eventLog { font-size: 11px; line-height: 1.3; color: #cfe3cf; max-height: 84px; overflow: hidden; }
   footer { background: #1d2f28; border-top: 3px solid #c98f3d; padding: 6px 10px; }
   footer .row { display: flex; align-items: center; gap: 8px; }
   #buildTitle { font-weight: 800; color: #ffd98a; font-size: 13px; letter-spacing: .08em; white-space: nowrap; }
-  #buildBar { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
-  .buildBtn { text-align: left; padding: 5px 8px; line-height: 1.15; }
-  .buildBtn small { display: block; font-size: 10.5px; color: #ffe9b0; font-weight: 700; }
+  #buildBar { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
+  .buildBtn { text-align: left; padding: 4px 6px; line-height: 1.12; font-size: 12px; }
+  .buildBtn small { display: block; font-size: 9.5px; color: #ffe9b0; font-weight: 700; }
   .buildBtn.locked { opacity: .55; }
   #goalBar { margin-top: 5px; font-size: 12px; color: #b9d2bd; display: flex; gap: 12px; align-items: center; }
   #goalProgress { flex: 1; height: 8px; background: #16241e; border-radius: 5px; overflow: hidden; }
@@ -86,6 +98,7 @@
   </div>
   <aside>
     <section class="panel"><h2>OBJECTIVES</h2><div id="objectives"></div></section>
+    <section class="panel"><h2>HOLLOW DECREES</h2><div id="decrees"></div></section>
     <section class="panel"><h2>COLONISTS</h2><div id="roster"></div></section>
     <section class="panel"><h2>INSPECTOR</h2><div id="inspector">Select a colonist, building or tile.</div></section>
     <section class="panel"><h2>HOLLOW LOG</h2><div id="eventLog"></div></section>
@@ -100,7 +113,8 @@
   <p>Guide six named settlers. They work on their own — you decide what to build, who focuses on which job, and how to survive winter.</p>
   <ul>
     <li><b>Build:</b> click a building in the Build Menu, then click a green tile. Esc cancels.</li>
-    <li><b>Chains:</b> Trees → Wood → Planks. Wheat + Berries → Meals. Stone → Bricks. Herbs → Medicine. Research unlocks Kiln, Greenhouse, Watchtower and the Beacon.</li>
+    <li><b>Chains:</b> Trees → Wood → Planks. Wheat + Berries → Meals (or smoke Berries alone, slowly). Stone → Bricks. Herbs → Medicine. Research unlocks Kiln, Greenhouse, Watchtower and the Beacon.</li>
+    <li><b>Decrees &amp; traits:</b> enact Hollow Decrees for real trade-offs — festival mood for wood, double rations for appetite, night shifts for rest. Each settler's trait (Sturdy, Bookish, Swift…) bends their work. Grow Camp → Hamlet → Village → Hollow Town as your colony score climbs; dirt paths speed every haul.</li>
     <li><b>Needs:</b> hunger, rest, mood and health pull against each other. No beds, no meals or a cold hearth in winter will break the hollow.</li>
     <li><b>Time:</b> Space pauses, 1/2/3 set speed. Click a colonist to set their job focus.</li>
     <li><b>Win:</b> raise the Beacon and greet the next dawn. <b>Lose:</b> every colonist dies or leaves.</li>
