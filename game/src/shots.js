@@ -9,11 +9,14 @@ export function stageShot(name, state, ui, stepFn) {
   else stageCover(state, ui);
   for (let i = 0; i < 260; i++) stepFn(1 / 30);
   arrangeColonistsForShot(state, name);
-  for (let i = 0; i < 45; i++) stepFn(1 / 30);
+  for (let i = 0; i < 12; i++) stepFn(1 / 30);
+  state.floaters = [];
+  state.particles = state.particles.slice(0, 8);
   return name;
 }
 export function matureSettlement(state) {
   addBuilding(state, 'cabin', 11, 11, true);
+  addBuilding(state, 'cabin', 20, 12, true);
   addBuilding(state, 'kitchen', 18, 10, true);
   addBuilding(state, 'workshop', 20, 6, true);
   addBuilding(state, 'study', 9, 6, true);
@@ -75,10 +78,10 @@ export function stageBeacon(state, ui) {
 }
 export function arrangeColonistsForShot(state, name) {
   const spots = name === 'winter'
-    ? [[14, 10], [17, 9], [19, 12], [12, 12], [10, 8], [25, 8]]
+    ? [[13, 10], [19, 9], [18, 13], [12, 14], [10, 8], [25, 8]]
     : name === 'beacon'
-      ? [[15, 9], [17, 10], [13, 10], [19, 8], [16, 7], [12, 12]]
-      : [[13, 9], [19, 9], [19, 12], [7, 11], [10, 9], [23, 9]];
+      ? [[14, 10], [19, 9], [18, 13], [12, 14], [10, 8], [23, 9]]
+      : [[13, 10], [19, 9], [18, 13], [7, 11], [10, 9], [23, 9]];
   state.colonists.forEach((c, i) => {
     if (!c.alive) return;
     const [tx, ty] = spots[i % spots.length];

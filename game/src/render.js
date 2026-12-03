@@ -82,8 +82,13 @@ export function drawBuilding(ctx, state, b, ui) {
   ctx.beginPath(); ctx.moveTo(x, y + 12); ctx.lineTo(x + w / 2, y - 2); ctx.lineTo(x + w, y + 12); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.strokeRect(x + 2.5, y + 8.5, w - 5, h - 11);
   drawBuildingIcon(ctx, state, b, x, y, w, h);
-  ctx.fillStyle = '#fff8e0'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText(def.name.replace(' Plot', ''), x + w / 2, y + h - 3);
+  ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+  const labelText = def.name.replace(' Plot', '');
+  const labelW = ctx.measureText(labelText).width + 8;
+  ctx.fillStyle = 'rgba(20,32,28,0.88)';
+  ctx.fillRect(x + w / 2 - labelW / 2, y + h - 14, labelW, 13);
+  ctx.fillStyle = '#ffe9b0';
+  ctx.fillText(labelText, x + w / 2, y + h - 4);
   if (b.damaged) { ctx.fillStyle = '#e0654f'; ctx.font = 'bold 16px system-ui'; ctx.fillText('!', x + w - 8, y + 14); ctx.fillStyle = 'rgba(224,101,79,0.25)'; ctx.fillRect(x, y, w, h); }
   if (ui && ui.selectedBuildingId === b.id) { ctx.strokeStyle = '#ffd98a'; ctx.lineWidth = 3; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2); ctx.lineWidth = 1; }
 }
@@ -113,8 +118,8 @@ export function drawBuildingIcon(ctx, state, b, x, y, w, h) {
 export function drawColonist(ctx, state, c, ui) {
   const bobY = Math.sin(c.bob) * 1.6;
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(c.px, c.py + 10, 9, 4, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(c.px, c.py + bobY, 9, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f3d8b8'; ctx.beginPath(); ctx.arc(c.px, c.py - 7 + bobY, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(c.px, c.py + bobY, 10.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f3d8b8'; ctx.beginPath(); ctx.arc(c.px, c.py - 8 + bobY, 6.5, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#24352c'; ctx.beginPath(); ctx.arc(c.px - 2, c.py - 7 + bobY, 1, 0, Math.PI * 2); ctx.arc(c.px + 2, c.py - 7 + bobY, 1, 0, Math.PI * 2); ctx.fill();
   if (c.carrying) { ctx.fillStyle = RESOURCE_COLORS[c.carrying.resource] || '#fff'; ctx.fillRect(c.px + 7, c.py - 4 + bobY, 8, 8); ctx.strokeStyle = '#24352c'; ctx.strokeRect(c.px + 7.5, c.py - 3.5 + bobY, 7, 7); }
   if (c.sick) { ctx.fillStyle = '#7ad1c3'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; ctx.fillText('+', c.px + 10, c.py - 10); }

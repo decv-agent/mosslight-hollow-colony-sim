@@ -47,7 +47,7 @@ export function updateUI(state, els, ui, callbacks) {
   els.objectives.innerHTML = OBJECTIVES.map((o) => `<div class="${o.check(state) ? 'done' : ''}">${o.check(state) ? '✓' : '○'} ${o.text}</div>`).join('');
   els.roster.innerHTML = state.colonists.map((c) => colonistCard(c, ui)).join('');
   for (const card of els.roster.children) card.addEventListener('click', () => callbacks.onSelectColonist(Number(card.dataset.id)));
-  els.eventLog.innerHTML = state.log.slice(0, 6).map((l) => `<div>${escapeHtml(l)}</div>`).join('');
+  els.eventLog.innerHTML = state.log.slice(0, 5).map((l) => `<div>${escapeHtml(l)}</div>`).join('');
   els.goalProgress.style.width = `${Math.round(goalProgress(state) * 100)}%`;
   els.goalText.textContent = state.won ? 'Goal complete: the Beacon burns!' : `Goal: Beacon + dawn · Day ${state.day}/${WIN_DAY}`;
   const alive = state.colonists.filter((c) => c.alive).length;
