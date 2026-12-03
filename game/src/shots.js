@@ -9,7 +9,7 @@ export function stageShot(name, state, ui, stepFn) {
   else stageCover(state, ui);
   for (let i = 0; i < 260; i++) stepFn(1 / 30);
   arrangeColonistsForShot(state, name);
-  for (let i = 0; i < 12; i++) stepFn(1 / 30);
+  for (let i = 0; i < 6; i++) stepFn(1 / 30);
   state.floaters = [];
   state.particles = state.particles.slice(0, 8);
   return name;
@@ -78,9 +78,9 @@ export function stageBeacon(state, ui) {
 }
 export function arrangeColonistsForShot(state, name) {
   const spots = name === 'winter'
-    ? [[13, 10], [19, 9], [18, 13], [12, 14], [10, 8], [25, 8]]
+    ? [[13, 10], [19, 9], [18, 13], [12, 14], [8, 9], [25, 8]]
     : name === 'beacon'
-      ? [[14, 10], [19, 9], [18, 13], [12, 14], [10, 8], [23, 9]]
+      ? [[13, 10], [19, 9], [18, 13], [12, 14], [8, 9], [23, 9]]
       : [[13, 10], [19, 9], [18, 13], [7, 11], [10, 9], [23, 9]];
   state.colonists.forEach((c, i) => {
     if (!c.alive) return;
@@ -92,6 +92,4 @@ export function arrangeColonistsForShot(state, name) {
   state.colonists.forEach((c, i) => { c.thought = labels[i % labels.length]; });
   if (state.colonists[5]) state.colonists[5].carrying = { resource: 'berries', amount: 2 };
   if (state.colonists[3]) state.colonists[3].carrying = { resource: 'wood', amount: 3 };
-  const wren = state.colonists[0];
-  if (wren) setPathTo(state, wren, 18, 9, false);
 }
